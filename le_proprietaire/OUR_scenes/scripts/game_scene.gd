@@ -3,7 +3,6 @@ extends Control
 var rng = RandomNumberGenerator.new()
 var all_words = null 
 var word = null
-var game_ended = false
 var word_found = []
 var erreurs = 0
 var tour = 0
@@ -37,7 +36,7 @@ func display_word_dash():
 	$HBoxContainer/VBoxContainer/ChosenWord/GridContainer/Center/Label.text = "_ ".repeat(len(word)).strip_edges()
 
 func update_word(chara:String):
-	if not game_ended:
+	if not GameManager.game_ended:
 		var dico = check_letter_in_word(chara)
 		var fin_string = ""
 		tour += 1
@@ -74,7 +73,7 @@ func end_game_sauf():
 	
 
 func end_game():
-	game_ended = true
+	GameManager.game_ended = true
 	$"../ButtonShrinkTimer".start()
 
 func _on_pends_ton_proprietaire_finally_hang() -> void:

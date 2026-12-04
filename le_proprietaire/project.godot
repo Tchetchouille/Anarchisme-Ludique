@@ -16,6 +16,10 @@ config/features=PackedStringArray("4.7", "Forward Plus")
 boot_splash/image="uid://c0lj8k438ju5q"
 config/icon="uid://c0lj8k438ju5q"
 
+[autoload]
+
+GameManager="*uid://dorv1yyb4ogub"
+
 [display]
 
 window/stretch/mode="canvas_items"

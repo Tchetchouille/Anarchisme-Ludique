@@ -3,7 +3,7 @@ extends Button
 @export var chars : String
 
 func _input(event):
-	if event is InputEventKey and event.is_pressed():
+	if event is InputEventKey and event.is_pressed() and not GameManager.game_ended:
 		var key_char = char(event.unicode).to_upper()
 		for character in chars.split():
 			if character == key_char:
